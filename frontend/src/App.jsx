@@ -1,18 +1,33 @@
-import { useState } from 'react'
+import { useEffect, useRef } from 'react'
 import Logo from './assets/Logo.png'
 
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const cursorRef = useRef(null)
 
+  useEffect(() => {
+    function moveCursor(event) {
+      const cursor = cursorRef.current
+      cursor.style.left = `${event.clientX}px`
+      cursor.style.top = `${event.clientY}px`
+      cursor.style.visibility = 'visible'
+    }
+
+    window.addEventListener('mousemove', moveCursor)
+    return () => window.removeEventListener('mousemove', moveCursor)
+  }, [])
   return (
     <>
       <div className="Logo">
         <img src={Logo} alt="Logo" className="logo-main" />
         <img src={Logo} alt="" className="logo-blur" aria-hidden="true" />
       </div>
-      <h1>Not ready yet :)</h1>
+      <h1>
+        <span className="heading-text">Not ready yet :)</span>
+        <span className="glow" aria-hidden="true">Not ready yet :)</span>
+      </h1>
+      <img ref={cursorRef} className="custom-cursor" src="/cursor.png" alt="" aria-hidden="true"/>
     </>
   )
 }

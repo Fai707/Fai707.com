@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Redaction+50:ital,wght@0,400;0,700;1,400&family=Redaction+70:ital,wght@0,400;0,700;1,400&display=swap');
+
+
 * {
   box-sizing: border-box;
 }
@@ -15,15 +18,75 @@ body {
 }
 
 h1 {
-  color: white;
+  display: grid;
   text-align: center;
-  font-size: clamp(20px, 5vw, 32px);
+  font-size: clamp(32px, 5vw, 45px);
   margin: 24px 0 0;
   padding: 0 16px;
+  font-family: "Redaction 70", serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+h1 > .heading-text,
+h1 > .glow {
+  grid-area: 1 / 1;
+}
+
+h1 > .heading-text {
+  background: linear-gradient(#05334a, #5786a0, #f7efff , #5786a0 , #05334a);
+  background-clip: text;
+  color: transparent;
+}
+
+h1 > .glow {
+  color: #78cbff;
+  opacity: 0.3;
+  filter: blur(16px);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  user-select: none;
+}
+
+.custom-cursor {
+  display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   * {
-    cursor: url("/cursor.png?v=5") 64 64, auto !important;
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 128px;
+    height: 128px;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 999999;
+    animation: cursor-spin 15s ease-in-out infinite;
+  }
+}
+
+.custom-cursor {
+  transition: filter 0.5s cubic-bezier(.77,0,.18,1);
+}
+
+html:active .custom-cursor {
+  filter:
+    drop-shadow(0 0 1px white)
+    drop-shadow(0 0 5px #78cbff)
+    drop-shadow(0 0 15px #78cbff);
+}
+
+@keyframes cursor-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
