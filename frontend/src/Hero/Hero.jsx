@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
-import Logo from './assets/Logo.webp'
+import Logo from '../assets/Logo.webp'
 
-import './App.css'
+import './Hero.css'
 
-function App() {
+function Hero() {
   const cursorRef = useRef(null)
 
   useEffect(() => {
@@ -32,4 +32,4 @@ function App() {
   )
 }
 
-export default App
+export default Hero
