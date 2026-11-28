@@ -20,7 +20,7 @@ function Hero() {
   return (
     <main>
       <div className="Logo">
-        <img src={Logo} alt="Logo" className="logo-main" />
+        <img src={Logo} alt="Logo" className="logo-main" fetchpriority="high"/>
         <img src={Logo} alt="" className="logo-blur" aria-hidden="true" />
       </div>
       <h1>
