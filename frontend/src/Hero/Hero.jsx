@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import Logo from '../assets/Logo.webp'
 
 import './Hero.css'
 
@@ -20,8 +19,8 @@ function Hero() {
   return (
     <main>
       <div className="Logo">
-        <img src={Logo} alt="Logo" className="logo-main" width="1526" height="1258" fetchPriority="high" />
-        <img src={Logo} alt="" className="logo-blur" width="1526" height="1258" fetchPriority="high" aria-hidden="true" />
+        <img src="/Logo.webp" alt="Logo" className="logo-main" width="1526" height="1258" fetchPriority="high" />
+        <img src="/Logo.webp" alt="" className="logo-blur" width="1526" height="1258" fetchPriority="high" aria-hidden="true" />
       </div>
       <h1>
         <span className="heading-text">Not ready yet :)</span>
