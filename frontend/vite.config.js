@@ -8,5 +8,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     allowedHosts: ['fai707.com', 'www.fai707.com'],
+    headers: { 'Cache-Control': 'no-transform' },
+
   },
 })
