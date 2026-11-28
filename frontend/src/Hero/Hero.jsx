@@ -18,7 +18,7 @@ function Hero() {
     return () => window.removeEventListener('mousemove', moveCursor)
   }, [])
   return (
-    <>
+    <main>
       <div className="Logo">
         <img src={Logo} alt="Logo" className="logo-main" />
         <img src={Logo} alt="" className="logo-blur" aria-hidden="true" />
@@ -28,7 +28,7 @@ function Hero() {
         <span className="glow" aria-hidden="true">Not ready yet :)</span>
       </h1>
       <img ref={cursorRef} className="custom-cursor" src="/cursor.png" alt="" aria-hidden="true"/>
-    </>
+    </main>
   )
 }
 
